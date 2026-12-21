@@ -1,16 +1,38 @@
-const form = document.querySelector('#booking-form');
-const statusEl = document.querySelector('#form-status');
-document.querySelector('#year').textContent = new Date().getFullYear();
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const button = form.querySelector('button[type="submit"]');
-  button.disabled = true; button.textContent = 'SENDING REQUEST…'; statusEl.textContent = '';
-  const data = Object.fromEntries(new FormData(form).entries());
-  try {
-    const response = await fetch('/api/bookings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Unable to send request.');
-    form.reset(); statusEl.textContent = result.message + (result.confirmationSent ? ' A confirmation email has been sent.' : '');
-  } catch (error) { statusEl.textContent = error.message; }
-  finally { button.disabled = false; button.innerHTML = 'SEND APPOINTMENT REQUEST <span>↗</span>'; }
-});
+const bookingForm = document.getElementById("bookingForm");
+
+if (bookingForm) {
+  bookingForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const button = bookingForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.textContent = "SENDING...";
+
+    try {
+      const formData = Object.fromEntries(new FormData(bookingForm));
+
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Booking failed.");
+      }
+
+      alert("Your appointment request has been submitted.");
+      bookingForm.reset();
+
+    } catch (error) {
+      alert("Unable to submit your request. Please try again later.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "SEND APPOINTMENT REQUEST ↗";
+    }
+  });
+}
