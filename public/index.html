@@ -1,161 +1,80 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>INKED SATISFIED | Custom Tattoo Art</title>
-
-  <meta name="description" content="Custom tattoo art made with intention. Request your INKED SATISFIED appointment.">
-
-  <meta property="og:title" content="INKED SATISFIED">
-
-  <meta property="og:description" content="Art that lives on skin. Custom tattoos by appointment.">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <title>INKED SATISFIED — Tattoo Art & Custom Appointments</title>
+  <meta name="description" content="Custom tattoo artistry shaped around your story. Explore styles and request an appointment with INKED SATISFIED.">
   <meta property="og:type" content="website">
-
+  <meta property="og:title" content="INKED SATISFIED — Tattoo Art & Custom Appointments">
+  <meta property="og:description" content="Thoughtful custom tattoo work. Find your style and request an appointment.">
+  <meta property="og:image" content="/images/hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="INKED SATISFIED — Tattoo Art & Custom Appointments">
+  <meta name="twitter:description" content="Thoughtful custom tattoo work. Find your style and request an appointment.">
+  <meta name="twitter:image" content="/images/hero.webp">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
-
   <script src="/script.js" defer></script>
-
 </head>
-
 <body>
-
-<header>
-
-  <a href="/" class="logo">INKED SATISFIED</a>
-
-  <nav>
-
-    <a href="#work">Selected work</a>
-
-    <a href="#about">The approach</a>
-
-    <a href="#booking">Request a session ↗</a>
-
-  </nav>
-
-</header>
-
-<main>
-
-  <section class="hero">
-
-    <p>CUSTOM TATTOO ART · BY APPOINTMENT</p>
-
-    <h1>ART THAT<br>LIVES ON<br>SKIN.</h1>
-
-    <p>Personal expression, made permanent.</p>
-
-    <a href="#booking">START YOUR BOOKING ↗</a>
-
-  </section>
-
-  <section id="work">
-
-    <h2>A VISUAL LANGUAGE</h2>
-
-    <p>Selected tattoo inspiration and creative direction.</p>
-
-  </section>
-
-  <section id="about">
-
-    <h2>Not just an image.<br>A part of your story.</h2>
-
-    <p>Every good tattoo begins with a conversation.
-
-    Share your idea, placement and what matters to you.</p>
-
-  </section>
-
-  <section id="booking">
-
-    <h2>Let's make it personal.</h2>
-
-    <p>Tell us about the tattoo you're imagining.</p>
-
-    <form id="bookingForm">
-
-      <label>Your name *</label>
-
-      <input type="text" name="name" required>
-
-      <label>Email address *</label>
-
-      <input type="email" name="email" required>
-
-      <label>Phone / WhatsApp *</label>
-
-      <input type="tel" name="phone" required>
-
-      <label>Placement *</label>
-
-      <input type="text" name="placement" required>
-
-      <label>Approximate size *</label>
-
-      <select name="size" required>
-
-        <option value="">Choose a size</option>
-
-        <option>Small</option>
-
-        <option>Medium</option>
-
-        <option>Large</option>
-
-        <option>Extra large / multiple sessions</option>
-
-      </select>
-
-      <label>Style preference</label>
-
-      <input type="text" name="style">
-
-      <label>Preferred date</label>
-
-      <input type="date" name="date">
-
-      <label>Estimated budget</label>
-
-      <input type="text" name="budget">
-
-      <label>Describe your tattoo idea *</label>
-
-      <textarea name="idea" required></textarea>
-
-      <label>
-
-        <input type="checkbox" name="consent" required>
-
-        I understand this is an appointment request, not a confirmed booking.
-
-      </label>
-
-      <button type="submit">SEND APPOINTMENT REQUEST ↗</button>
-
-    </form>
-
-  </section>
-
-</main>
-
-<footer>
-
-  <h2>INKED SATISFIED</h2>
-
-  <p>ART THAT LIVES ON SKIN.</p>
-
-  <p>© INKED SATISFIED</p>
-
-</footer>
-
+  <div class="topline"><span>INDEPENDENT TATTOO ARTISTRY</span><span>MADE WITH INTENTION · WORN FOR LIFE</span></div>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Inked Satisfied home">INKED<span> SATISFIED</span><i>®</i></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="#work">THE WORK</a><a href="#about">THE APPROACH</a><a href="#booking" class="nav-cta">BOOK A SESSION <span>↗</span></a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Close-up tattoo portfolio photography"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">YOUR STORY. YOUR SKIN. YOUR MARK.</p>
+        <h1>Art that<br><em>stays with you.</em></h1>
+        <p class="hero-copy">Custom tattoo work, considered from the first sketch to the final detail.</p>
+        <a class="button button-light" href="#booking">START YOUR BOOKING <span>↗</span></a>
+      </div>
+      <div class="hero-foot"><span>01 / PERSONAL EXPRESSION</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+    <section class="intro section-pad">
+      <p class="eyebrow">INKED SATISFIED / THE STUDIO</p>
+      <div class="intro-grid"><h2>Not just an image.<br><em>A part of your story.</em></h2><p>Every tattoo begins with an idea. We take the time to understand what matters to you, refine the details, and shape a piece that feels personal, balanced, and made to last.</p></div>
+    </section>
+    <section class="work section-pad" id="work">
+      <div class="section-heading"><div><p class="eyebrow">SELECTED STYLE REFERENCES</p><h2>The <em>artwork.</em></h2></div><p class="section-note">A look at the detail, flow, and different directions that can inspire your custom piece.</p></div>
+      <div class="gallery">
+        <figure class="gallery-card gallery-tall"><img src="/images/portfolio-1.webp" alt="Black and grey rose tattoo on an arm" loading="eager"><figcaption><span>01 / BLACK & GREY</span><b>Fine detail · Floral</b></figcaption></figure>
+        <figure class="gallery-card"><img src="/images/portfolio-2.webp" alt="Ornamental mandala tattoo across the upper back" loading="lazy"><figcaption><span>02 / ORNAMENTAL</span><b>Pattern · Symmetry</b></figcaption></figure>
+        <figure class="gallery-card"><img src="/images/portfolio-3.webp" alt="Botanical lily tattoo on an upper arm" loading="lazy"><figcaption><span>03 / BOTANICAL</span><b>Linework · Nature</b></figcaption></figure>
+        <figure class="gallery-card"><img src="/images/portfolio-4.webp" alt="Bold geometric tribal-inspired leg tattoo" loading="lazy"><figcaption><span>04 / GEOMETRIC</span><b>Boldwork · Flow</b></figcaption></figure>
+      </div>
+      <p class="image-disclaimer">The images above are illustrative style references, not a claim that these are completed client tattoos by INKED SATISFIED.</p>
+    </section>
+    <section class="approach" id="about">
+      <div class="approach-photo"><img src="/images/portfolio-2.webp" alt="Detailed ornamental tattoo inspiration" loading="lazy"></div>
+      <div class="approach-copy"><p class="eyebrow">THE APPROACH</p><h2>Thoughtful by<br><em>design.</em></h2><p>Good work starts with a good conversation. Share your idea, placement, and references. We can use that starting point to discuss the direction, scale, and details of a piece that suits you.</p><a class="text-link" href="#booking">TELL US YOUR IDEA <span>↗</span></a></div>
+    </section>
+    <section class="booking section-pad" id="booking">
+      <div class="booking-heading"><p class="eyebrow">LET'S MAKE IT PERSONAL</p><h2>Request an <em>appointment.</em></h2><p>Tell us a little about the tattoo you have in mind. Submitting this form sends your request to this website for review; it does not confirm a booked appointment.</p></div>
+      <form id="bookingForm" class="booking-form">
+        <div class="form-row"><label>YOUR NAME *<input name="name" autocomplete="name" required placeholder="Full name"></label><label>EMAIL ADDRESS *<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label></div>
+        <div class="form-row"><label>PHONE NUMBER *<input name="phone" type="tel" autocomplete="tel" required placeholder="Your contact number"></label><label>PLACEMENT<select name="placement"><option value="">Choose placement</option><option>Arm</option><option>Forearm</option><option>Upper arm / shoulder</option><option>Chest</option><option>Back</option><option>Leg</option><option>Hand / neck</option><option>Other / not sure</option></select></label></div>
+        <div class="form-row"><label>APPROXIMATE SIZE<select name="size"><option value="">Choose size</option><option>Small (under 3 inches)</option><option>Medium (3–6 inches)</option><option>Large (6–10 inches)</option><option>Extra large</option><option>Not sure yet</option></select></label><label>STYLE<select name="style"><option value="">Choose a style</option><option>Black & grey realism</option><option>Fine line</option><option>Traditional</option><option>Ornamental / geometric</option><option>Floral / botanical</option><option>Lettering</option><option>Other / custom</option></select></label></div>
+        <div class="form-row"><label>PREFERRED DATE<input name="date" type="date"></label><label>ESTIMATED BUDGET<select name="budget"><option value="">Choose a range</option><option>Under $150</option><option>$150–$300</option><option>$300–$600</option><option>$600+</option><option>Let's discuss</option></select></label></div>
+        <label class="full-label">TELL US ABOUT YOUR IDEA *<textarea name="idea" rows="5" required placeholder="Describe your idea, meaning, references, and any details that matter..."></textarea></label>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree that INKED SATISFIED may use these details to respond to my appointment request.</span></label>
+        <button class="button button-dark submit-button" type="submit">SEND APPOINTMENT REQUEST <span>↗</span></button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="form-small">Your request is recorded by the website. Email notifications are not enabled yet.</p>
+      </form>
+    </section>
+  </main>
+  <footer class="footer"><a class="wordmark" href="#top">INKED<span> SATISFIED</span><i>®</i></a><p>MAKE YOUR MARK. MAKE IT MEAN SOMETHING.</p><a href="#top" class="back-top">BACK TO TOP ↑</a><small>© <span id="year"></span> INKED SATISFIED. ALL RIGHTS RESERVED.</small></footer>
 </body>
-
 </html>
