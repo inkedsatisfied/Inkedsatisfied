@@ -1,24 +1,19 @@
-# INKED SATISFIED — booking website
+# INKED SATISFIED — complete website
 
-This is a full-stack Node/Express website for Render Web Service hosting. It includes an appointment request form and Resend email notifications.
+A responsive tattoo studio website for Render Web Services. All gallery and hero images are included locally in `public/images`; the site does not depend on third-party image URLs.
 
-## Render deployment
-
-This version replaces the old Static Site service: create a **Web Service** connected to this GitHub repository.
-- Runtime: Node
+## Render settings
+- Service type: Web Service
 - Build command: `npm install`
 - Start command: `npm start`
-- Instance: choose a plan available to you
+- Root directory: leave blank
+- Environment: Node
 
-## Environment variables (Render → Environment)
-- `RESEND_API_KEY` = your private Resend API key (never put it in frontend code or GitHub)
-- `BOOKING_EMAIL` = `Davesayer335@gmail.com`
-- `FROM_EMAIL` = `INKED SATISFIED <onboarding@resend.dev>` for initial testing only
+## Booking requests (Resend intentionally excluded)
+The appointment form posts to `/api/bookings`. Requests are appended to `data/bookings.json` on the running server and the visitor receives a reference number. No email is sent and no email notification is configured. Render's standard filesystem may be ephemeral, so locally stored requests can be lost when the service restarts or redeploys. Add persistent storage or an email provider before relying on this as a permanent booking system.
 
-Resend testing limitation: with `onboarding@resend.dev`, Resend generally only allows sending to the email address associated with your Resend account. To send customer confirmations and production notifications to arbitrary addresses, verify a domain in Resend and set `FROM_EMAIL` to an address on that verified domain. A custom website domain is not required to test the backend, but a verified sending domain is required for production email delivery.
+## Images
+The included images are generated illustrative tattoo-style references, not verified client portfolio work. Replace them with the studio's own photographs before presenting them as completed work.
 
-## Image notice
-The photos are temporary Unsplash reference images and are explicitly described on the site as illustrative, not original INKED SATISFIED work. Replace them with properly licensed images or the artist's own photographs before representing them as portfolio work. Image credits/links are listed in the project source comments/HTML image URLs.
-
-## Important
-The form sends appointment requests, not confirmed bookings. It sends the owner a notification and attempts to send the customer a receipt. No appointment calendar, payment, or booking database is included in this version.
+## Test
+Open `/health`; it should return `{"status":"ok"}`.

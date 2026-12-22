@@ -1,39 +1,46 @@
-const express = require('express');
-const path = require('path');
-const { Resend } = require('resend');
+const express = require("express");
+const path = require("path");
+const fs = require("fs");
+
 const app = express();
 const PORT = process.env.PORT || 10000;
-app.use(express.json({ limit: '30kb' }));
-app.use(express.static(path.join(__dirname, 'public')));
-app.get('/health', (_req, res) => res.json({ ok: true }));
-app.post('/api/bookings', async (req, res) => {
-  const { name, email, phone, placement, size, style, preferredDate, budget, idea } = req.body || {};
-  const required = [name, email, placement, size, idea];
-  if (required.some(v => typeof v !== 'string' || !v.trim()) || !/^\S+@\S+\.\S+$/.test(email)) {
-    return res.status(400).json({ error: 'Please complete all required fields with a valid email address.' });
+const publicDir = path.join(__dirname, "public");
+const dataDir = path.join(__dirname, "data");
+const bookingsFile = path.join(dataDir, "bookings.json");
+
+app.disable("x-powered-by");
+app.use(express.json({ limit: "30kb" }));
+app.use(express.urlencoded({ extended: false, limit: "30kb" }));
+app.use(express.static(publicDir, { extensions: ["html"] }));
+
+app.get("/health", (_req, res) => res.json({ status: "ok" }));
+
+app.post("/api/bookings", (req, res) => {
+  const fields = ["name", "email", "phone", "placement", "size", "style", "date", "budget", "idea"];
+  const booking = {};
+  for (const field of fields) {
+    const value = typeof req.body[field] === "string" ? req.body[field].trim() : "";
+    booking[field] = value.slice(0, field === "idea" ? 2000 : 180);
   }
-  if (String(idea).length > 2500 || String(name).length > 100 || String(email).length > 200) {
-    return res.status(400).json({ error: 'One or more fields are too long.' });
+  if (!booking.name || !booking.email || !booking.phone || !booking.idea || !req.body.consent) {
+    return res.status(400).json({ message: "Please complete the required fields and consent box." });
   }
-  if (!process.env.RESEND_API_KEY) return res.status(503).json({ error: 'Booking email is not configured yet. Please try again later.' });
-  const resend = new Resend(process.env.RESEND_API_KEY);
-  const from = process.env.FROM_EMAIL || 'INKED SATISFIED <onboarding@resend.dev>';
-  const to = process.env.BOOKING_EMAIL || 'Davesayer335@gmail.com';
-  const safe = v => String(v || 'Not provided').replace(/[<>]/g, '');
-  const details = `Name: ${safe(name)}\nEmail: ${safe(email)}\nPhone: ${safe(phone)}\nPlacement: ${safe(placement)}\nApprox. size: ${safe(size)}\nStyle: ${safe(style)}\nPreferred date: ${safe(preferredDate)}\nBudget: ${safe(budget)}\n\nTattoo idea:\n${safe(idea)}`;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(booking.email)) {
+    return res.status(400).json({ message: "Please enter a valid email address." });
+  }
+  booking.id = `IS-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+  booking.receivedAt = new Date().toISOString();
   try {
-    const ownerMail = await resend.emails.send({ from, to, replyTo: email, subject: `New tattoo appointment request — ${safe(name)}`, text: details });
-    if (ownerMail.error) throw new Error(ownerMail.error.message || 'Could not send booking notification');
-    const customerMail = await resend.emails.send({
-      from, to: email, subject: 'We received your tattoo appointment request | INKED SATISFIED',
-      text: `Hi ${safe(name)},\n\nThank you for contacting INKED SATISFIED. Your appointment request has been received. This is not a confirmed appointment; we will review the details and contact you to discuss availability and next steps.\n\nYour request:\n${details}\n\n— INKED SATISFIED`
-    });
-    if (customerMail.error) console.error('Customer confirmation email failed:', customerMail.error);
-    return res.status(200).json({ ok: true, confirmationSent: !customerMail.error, message: 'Your request has been received. We will contact you to discuss availability.' });
-  } catch (err) {
-    console.error('Booking email error:', err.message);
-    return res.status(502).json({ error: 'We could not send your request right now. Please try again or contact the studio directly.' });
+    fs.mkdirSync(dataDir, { recursive: true });
+    const current = fs.existsSync(bookingsFile) ? JSON.parse(fs.readFileSync(bookingsFile, "utf8")) : [];
+    current.push(booking);
+    fs.writeFileSync(bookingsFile, JSON.stringify(current, null, 2));
+    return res.status(201).json({ message: "Your appointment request has been received.", reference: booking.id });
+  } catch (error) {
+    console.error("Could not save booking:", error.message);
+    return res.status(500).json({ message: "We could not save your request. Please try again." });
   }
 });
-app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
-app.listen(PORT, '0.0.0.0', () => console.log(`INKED SATISFIED listening on ${PORT}`));
+
+app.get("*", (_req, res) => res.sendFile(path.join(publicDir, "index.html")));
+app.listen(PORT, "0.0.0.0", () => console.log(`INKED SATISFIED listening on ${PORT}`));
